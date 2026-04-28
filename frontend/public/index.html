@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Queries Manager</title>
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2980b9;
+      --success-color: #2ecc71;
+      --danger-color: #e74c3c;
+      --light-gray: #f5f5f5;
+      --medium-gray: #e0e0e0;
+      --dark-gray: #7f8c8d;
+      --border-radius: 4px;
+      --box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      max-width: 900px; 
+      margin: 20px auto; 
+      padding: 0 20px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    
+    h1 { 
+      text-align: center; 
+      color: var(--primary-color);
+      margin-bottom: 30px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--medium-gray);
+    }
+    
+    .form-container {
+      background: white;
+      padding: 20px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      margin-bottom: 30px;
+    }
+    
+    form { 
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    
+    .form-group {
+      flex: 1;
+      min-width: 150px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: var(--dark-gray);
+      font-size: 0.9rem;
+    }
+    
+    input { 
+      width: 100%;
+      padding: 10px; 
+      border: 1px solid var(--medium-gray);
+      border-radius: var(--border-radius);
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    }
+    
+    button { 
+      padding: 10px 15px; 
+      cursor: pointer; 
+      border: none;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--secondary-color);
+    }
+    
+    .btn-success {
+      background-color: var(--success-color);
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background-color: #27ae60;
+    }
+    
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background-color: #c0392b;
+    }
+    
+    .btn-small {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+    
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-top: 20px;
+      background: white;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+    }
+    
+    th, td { 
+      padding: 12px 15px; 
+      text-align: left; 
+    }
+    
+    thead {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    tbody tr {
+      border-bottom: 1px solid var(--medium-gray);
+    }
+    
+    tbody tr:nth-child(even) {
+      background-color: var(--light-gray);
+    }
+    
+    tbody tr:hover {
+      background-color: #f0f8ff;
+    }
+    
+    .keywords-section {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-left: 3px solid var(--primary-color);
+    }
+    
+    .keywords-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    
+    .keywords-header strong {
+      margin-right: 10px;
+      color: var(--dark-gray);
+    }
+    
+    ul { 
+      list-style: none; 
+      padding: 0; 
+      margin: 0; 
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    li { 
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      padding: 5px 10px;
+      background-color: white;
+      border: 1px solid var(--medium-gray);
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    
+    li button { 
+      margin-left: 8px;
+      background: none;
+      border: none;
+      color: var(--danger-color);
+      cursor: pointer;
+      font-weight: bold;
+      padding: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    li button:hover {
+      background-color: var(--danger-color);
+      color: white;
+    }
+    
+    .add-keyword {
+      display: flex;
+      margin-top: 10px;
+      gap: 5px;
+    }
+    
+    .add-keyword input {
+      flex: 1;
+      max-width: 200px;
+      padding: 8px;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 5px;
+    }
+    
+    [contenteditable="true"] {
+      padding: 5px 8px;
+      border-radius: 3px;
+      transition: background-color 0.3s;
+    }
+    
+    [contenteditable="true"]:focus {
+      outline: 2px solid var(--primary-color);
+      background-color: #f0f8ff;
+    }
+    
+    .query-row {
+      border-bottom: 2px solid var(--medium-gray);
+    }
+    
+    .keywords-row td {
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Queries Manager</h1>
+
+  <div class="form-container">
+    <form id="queryForm">
+      <div class="form-group">
+        <label for="term">Search Term</label>
+        <input type="text" id="term" placeholder="Enter search term" required>
+      </div>
+      <div class="form-group">
+        <label for="min">Min Price</label>
+        <input type="number" id="min" placeholder="Minimum price" required>
+      </div>
+      <div class="form-group">
+        <label for="max">Max Price</label>
+        <input type="number" id="max" placeholder="Maximum price" required>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="btn-primary">Add Query</button>
+      </div>
+    </form>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Term</th>
+        <th>Min Price</th>
+        <th>Max Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="queriesTable"></tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById("queryForm");
+    const tableBody = document.getElementById("queriesTable");
+
+    async function loadQueries() {
+      const res = await fetch("/api/queries");
+      const queries = await res.json();
+      tableBody.innerHTML = "";
+
+      for (const q of queries) {
+        // Query row
+        const row = document.createElement("tr");
+        row.className = "query-row";
+        row.innerHTML = `
+          <td>${q.id}</td>
+          <td contenteditable="true" data-field="term">${q.term}</td>
+          <td contenteditable="true" data-field="min">${q.min}</td>
+          <td contenteditable="true" data-field="max">${q.max}</td>
+          <td>
+            <div class="actions">
+              <button class="btn-success btn-small" onclick="updateQuery(${q.id}, this)">Save</button>
+              <button class="btn-danger btn-small" onclick="deleteQuery(${q.id})">Delete</button>
+            </div>
+          </td>
+        `;
+        tableBody.appendChild(row);
+
+        // Keywords row
+        const kwRow = document.createElement("tr");
+        kwRow.className = "keywords-row";
+        kwRow.innerHTML = `
+          <td colspan="5">
+            <div class="keywords-section">
+              <div class="keywords-header">
+                <strong>Keywords:</strong>
+                <ul id="kw-list-${q.id}"></ul>
+              </div>
+              <div class="add-keyword">
+                <input type="text" id="kw-input-${q.id}" placeholder="Add keyword">
+                <button class="btn-primary btn-small" onclick="addKeyword(${q.id})">Add</button>
+              </div>
+            </div>
+          </td>
+        `;
+        tableBody.appendChild(kwRow);
+
+        loadKeywords(q.id);
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const term = document.getElementById("term").value;
+      const min = document.getElementById("min").value;
+      const max = document.getElementById("max").value;
+      await fetch("/api/queries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ term, min, max })
+      });
+      form.reset();
+      loadQueries();
+    });
+
+    async function updateQuery(id, btn) {
+      const row = btn.closest("tr");
+      const term = row.querySelector('[data-field="term"]').textContent.trim();
+      const min = row.querySelector('[data-field="min"]').textContent.trim();
+      const max = row.querySelector('[data-field="max"]').textContent.trim();
+      await fetch(`/api/queries/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ term, min, max })
+      });
+      loadQueries();
+    }
+
+    async function deleteQuery(id) {
+      await fetch(`/api/queries/${id}`, { method: "DELETE" });
+      loadQueries();
+    }
+
+    async function loadKeywords(queryId) {
+      const res = await fetch(`/api/queries/${queryId}/keywords`);
+      const keywords = await res.json();
+      const list = document.getElementById(`kw-list-${queryId}`);
+      list.innerHTML = "";
+      keywords.forEach(kw => {
+        const li = document.createElement("li");
+        li.textContent = kw.word;
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "×";
+        delBtn.title = "Delete keyword";
+        delBtn.onclick = () => deleteKeyword(kw.id, queryId);
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    async function addKeyword(queryId) {
+      const input = document.getElementById(`kw-input-${queryId}`);
+      const word = input.value.trim();
+      if (!word) return;
+      await fetch(`/api/queries/${queryId}/keywords`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ word })
+      });
+      input.value = "";
+      loadKeywords(queryId);
+    }
+
+    async function deleteKeyword(id, queryId) {
+      await fetch(`/api/keywords/${id}`, { method: "DELETE" });
+      loadKeywords(queryId);
+    }
+
+    loadQueries();
+</script>
+</body>
+</html>
